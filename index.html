@@ -5,1312 +5,274 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Komal Krishna Shrestha — Backend developer</title>
   <meta name="description" content="Komal Krishna Shrestha is a backend developer in Biratnagar, Nepal. For 3+ years he has built production web systems and REST APIs for government, education, healthcare and cooperative organisations.">
-  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f1ec">
   <meta property="og:title" content="Komal Krishna Shrestha — Backend developer">
   <meta property="og:description" content="Backends for public services. Laravel backends, REST APIs, Nepali payment gateway integration and deployment.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23a3122b'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23fff8f2'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c5293a'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-size='42' text-anchor='middle' fill='%23fff8f2'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&text=%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A5%8D%E0%A4%AA%E0%A4%9F%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%95!&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light dark;
-      --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      --font-text: "Inter", "Helvetica Neue", Arial, sans-serif;
-
-      --paper: #f4efe6;
-      --paper-deep: #ebe4d7;
-      --ink: #1b1815;
-      --muted: #5e554b;
-      --line: rgba(27, 24, 21, 0.22);
-      --accent: #a3122b;
-      --accent-hover: #861024;
-      --accent-ink: #fff9f4;
-
-      --night: #181512;
-      --night-2: #26211c;
-      --night-ink: #f4eee4;
-      --night-muted: #beb2a3;
-      --night-line: rgba(244, 238, 228, 0.22);
-      --night-accent: #ff8d9c;
-      --crimson: #a3122b;
-      --crimson-ink: #fff8f2;
-
-      --margin: clamp(1.25rem, 3vw, 3rem);
-      --gutter: clamp(1rem, 1.8vw, 1.75rem);
-      --section-space: clamp(4.5rem, 7.2vw, 6.75rem);
-      --step-body: 1.125rem;
-      --step-small: 0.9375rem;
-      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-      --reveal-time: 0.5s;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #151311;
-        --paper-deep: #1e1b18;
-        --ink: #f2ece2;
-        --muted: #b9ae9f;
-        --line: rgba(242, 236, 226, 0.22);
-        --accent: #ff7f93;
-        --accent-hover: #ff9baa;
-        --accent-ink: #1c0b0f;
-        --night: #0d0c0b;
-        --night-2: #1a1714;
-        --night-ink: #f4eee4;
-        --night-muted: #beb2a3;
-        --night-line: rgba(244, 238, 228, 0.2);
-        --night-accent: #ff8d9c;
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      background: var(--paper);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      html {
-        scroll-behavior: smooth;
-      }
-    }
-
-    body {
-      margin: 0;
-      min-height: 100svh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-text);
-      font-size: var(--step-body);
-      line-height: 1.55;
-      font-kerning: normal;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    h1,
-    h2,
-    h3,
-    p,
-    figure,
-    dl,
-    dd {
-      margin: 0;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-optical-sizing: auto;
-    }
-
-    p {
-      text-wrap: pretty;
-    }
-
-    ul {
-      margin: 0;
-      padding: 0;
-    }
-
-    svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 106rem;
-      margin-inline: auto;
-      padding-inline: var(--margin);
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 100;
-      padding: 0.8rem 1rem;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1.2;
-      text-decoration: none;
-      transform: translateY(-180%);
-      transition: transform 0.2s var(--ease);
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-      outline-color: var(--accent);
-    }
-
-    main:focus {
-      outline: none;
-    }
-
-    .site-header {
-      position: relative;
-      z-index: 10;
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .site-header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      column-gap: 1.5rem;
-      row-gap: 0.25rem;
-      min-height: 5.375rem;
-    }
-
-    .wordmark {
-      padding-block: 1rem;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-optical-sizing: auto;
-      font-size: clamp(1.25rem, 1.5vw, 1.5rem);
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.25s var(--ease);
-    }
-
-    .wordmark:hover {
-      color: var(--accent);
-    }
-
-    .primary-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: clamp(1.125rem, 2.3vw, 2.25rem);
-    }
-
-    .primary-nav a {
-      position: relative;
-      padding-block: 0.9rem;
-      color: var(--ink);
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    .primary-nav a::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0.55rem;
-      left: 0;
-      height: 1.5px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.3s var(--ease);
-    }
-
-    .primary-nav a:hover::after,
-    .primary-nav a:focus-visible::after {
-      transform: scaleX(1);
-    }
-
-    .hero {
-      display: flex;
-      flex-direction: column;
-      min-height: min(calc(100svh - 5.375rem), 60rem);
-      padding-top: clamp(2.75rem, 6vw, 5.75rem);
-      padding-bottom: clamp(2rem, 3.6vw, 3.25rem);
-    }
-
-    .hero-title {
-      max-width: 100%;
-      color: var(--ink);
-      font-size: clamp(2.3rem, 11.2vw, 9.4rem);
-      line-height: 0.92;
-      letter-spacing: -0.045em;
-      font-weight: 400;
-    }
-
-    .hero-title .line {
-      display: block;
-    }
-
-    .hero-title .line-inner {
-      display: block;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 900px) {
-      .hero-title .line:nth-child(2) {
-        padding-left: 0.52em;
-      }
-    }
-
-    .hero-bottom {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      align-items: end;
-      margin-top: auto;
-      padding-top: clamp(2.25rem, 5vw, 4.75rem);
-    }
-
-    .hero-copy {
-      grid-column: 1 / span 6;
-    }
-
-    .hero-lede {
-      max-width: 47ch;
-      color: var(--ink);
-      font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
-      line-height: 1.56;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.75rem;
-      margin-top: clamp(1.5rem, 2.4vw, 2rem);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 3.125rem;
-      padding: 0.8rem 1.55rem 0.85rem;
-      border-radius: 0;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-family: var(--font-text);
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: 0.005em;
-      text-decoration: none;
-      transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn:focus-visible {
-      outline-color: var(--ink);
-    }
-
-    .hero-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      color: var(--ink);
-      font-size: 1rem;
-      font-weight: 500;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.32em;
-      transition: color 0.25s var(--ease), text-decoration-thickness 0.2s var(--ease);
-    }
-
-    .hero-link:hover {
-      color: var(--accent);
-      text-decoration-thickness: 2px;
-    }
-
-    .hero-ledger {
-      grid-column: 8 / -1;
-      width: 100%;
-      max-width: 35rem;
-      padding: clamp(1.25rem, 2.2vw, 1.75rem) clamp(1.25rem, 2.3vw, 2rem) clamp(1.35rem, 2.3vw, 1.9rem);
-      border-top: 4px solid var(--accent);
-      background: var(--paper-deep);
-    }
-
-    .ledger-row {
-      display: grid;
-      grid-template-columns: minmax(5.5rem, 0.36fr) minmax(0, 1fr);
-      column-gap: 1rem;
-      align-items: baseline;
-      padding-block: 0.85rem;
-      border-top: 1px solid var(--line);
-    }
-
-    .ledger-row:first-child {
-      padding-top: 0.25rem;
-      border-top: 0;
-    }
-
-    .ledger-row:last-child {
-      padding-bottom: 0.15rem;
-    }
-
-    .ledger-row dt {
-      color: var(--muted);
-      font-size: var(--step-small);
-      line-height: 1.45;
-    }
-
-    .ledger-row dd {
-      color: var(--ink);
-      font-size: 1.125rem;
-      font-weight: 500;
-      line-height: 1.4;
-      letter-spacing: -0.005em;
-    }
-
-    .section {
-      padding-block: var(--section-space);
-      border-top: 1px solid var(--line);
-    }
-
-    .section--band {
-      border-bottom: 1px solid var(--line);
-      background: var(--paper-deep);
-    }
-
-    .section--band + .section {
-      border-top: 0;
-    }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      align-items: end;
-      margin-bottom: clamp(2.5rem, 4.8vw, 4.25rem);
-    }
-
-    .section-title {
-      grid-column: 1 / span 7;
-      color: var(--ink);
-      font-size: clamp(2.5rem, 5.5vw, 5rem);
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-      text-wrap: balance;
-    }
-
-    .section-note {
-      grid-column: 9 / -1;
-      max-width: 31ch;
-      padding-bottom: 0.3rem;
-      color: var(--ink);
-      font-size: var(--step-body);
-      line-height: 1.55;
-    }
-
-    .hib {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      column-gap: clamp(2rem, 5vw, 5rem);
-      margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
-      padding: clamp(1.5rem, 4.4vw, 4.5rem);
-      background: var(--night);
-      color: var(--night-ink);
-    }
-
-    .hib-copy {
-      min-width: 0;
-    }
-
-    .hib-title {
-      color: var(--night-ink);
-      font-size: clamp(2.25rem, 5.2vw, 5rem);
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-    }
-
-    .hib-subtitle {
-      margin-top: 0.85rem;
-      color: var(--night-muted);
-      font-family: var(--font-display);
-      font-optical-sizing: auto;
-      font-size: clamp(1.25rem, 1.75vw, 1.55rem);
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-
-    .hib-desc {
-      max-width: 42ch;
-      margin-top: clamp(1.25rem, 2vw, 1.75rem);
-      color: var(--night-ink);
-      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-      line-height: 1.6;
-    }
-
-    .hib-facts {
-      margin-top: clamp(1.5rem, 2.4vw, 2rem);
-      border-top: 1px solid var(--night-line);
-    }
-
-    .hib-facts > div {
-      display: grid;
-      grid-template-columns: 5.25rem minmax(0, 1fr);
-      column-gap: 0.9rem;
-      align-items: start;
-      padding-block: 0.85rem;
-      border-bottom: 1px solid var(--night-line);
-    }
-
-    .hib-facts dt {
-      color: var(--night-muted);
-      font-size: var(--step-small);
-      line-height: 1.5;
-    }
-
-    .hib-facts dd {
-      color: var(--night-ink);
-      font-size: 1rem;
-      line-height: 1.5;
-    }
-
-    .hib-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4em;
-      margin-top: clamp(1.5rem, 2.4vw, 2rem);
-      padding-block: 0.55rem;
-      color: var(--night-ink);
-      font-size: 1.0625rem;
-      font-weight: 500;
-      line-height: 1.3;
-      text-decoration: underline;
-      text-decoration-color: var(--night-accent);
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 0.28em;
-      transition: color 0.25s var(--ease);
-    }
-
-    .hib-link:hover {
-      color: var(--night-accent);
-    }
-
-    .hib .hib-link:focus-visible {
-      outline-color: var(--night-accent);
-    }
-
-    .hib-fig {
-      align-self: center;
-      min-width: 0;
-    }
-
-    .flow-title {
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--night-line);
-      color: var(--night-muted);
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    .flow-gateways {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.625rem;
-      margin-top: 1rem;
-    }
-
-    .flow-gateway {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.3rem;
-      min-height: 4.65rem;
-      padding: 0.9rem 0.9rem 0.85rem;
-      background: var(--night-2);
-    }
-
-    .flow-gateway span {
-      color: var(--night-muted);
-      font-size: var(--step-small);
-      line-height: 1.3;
-    }
-
-    .flow-gateway strong {
-      color: var(--night-ink);
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .flow-merge {
-      width: 100%;
-      height: 2.4rem;
-      color: var(--night-line);
-      overflow: visible;
-    }
-
-    .flow-core {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.25rem 1rem;
-      padding: clamp(1.1rem, 1.8vw, 1.4rem) clamp(1.1rem, 1.8vw, 1.5rem);
-      background: var(--crimson);
-      color: var(--crimson-ink);
-    }
-
-    .flow-core-name {
-      font-family: var(--font-display);
-      font-optical-sizing: auto;
-      font-size: clamp(1.5rem, 2.3vw, 1.9rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-    }
-
-    .flow-core-meta {
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    .flow-down {
-      position: relative;
-      width: 1px;
-      height: 2.75rem;
-      margin-inline: auto;
-      background: var(--night-line);
-    }
-
-    .flow-pulse {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 7px;
-      height: 7px;
-      margin-left: -3.5px;
-      border-radius: 50%;
-      background: var(--night-accent);
-      opacity: 0;
-    }
-
-    .has-motion .flow-pulse {
-      animation: flow-pulse 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) 1.1s infinite;
-    }
-
-    .flow-out {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      padding-top: 0.25rem;
-      color: var(--night-ink);
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1.35;
-      text-align: center;
-    }
-
-    .flow-out::before {
-      content: "";
-      flex: none;
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      background: var(--night-accent);
-    }
-
-    .work-list {
-      list-style: none;
-    }
-
-    .work-row {
-      display: grid;
-      grid-template-columns: minmax(0, 4.2fr) minmax(0, 5fr) minmax(0, 2.5fr);
-      column-gap: clamp(1.25rem, 2.2vw, 2.25rem);
-      align-items: start;
-      padding-block: clamp(1.5rem, 2.3vw, 2.1rem);
-      border-top: 1px solid var(--line);
-    }
-
-    .work-row:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .work-row h3 {
-      padding-top: 0.08em;
-      color: var(--ink);
-      font-size: clamp(1.55rem, 2.25vw, 2.15rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-
-    .work-row p {
-      max-width: 46ch;
-      color: var(--ink);
-      font-size: var(--step-body);
-      line-height: 1.58;
-    }
-
-    .work-meta {
-      color: var(--muted) !important;
-      font-size: var(--step-small) !important;
-      line-height: 1.5 !important;
-    }
-
-    .work-meta a {
-      color: var(--ink);
-      font-weight: 500;
-      text-decoration: underline;
-      text-decoration-color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.28em;
-      transition: color 0.25s var(--ease);
-    }
-
-    .work-meta a:hover {
-      color: var(--accent);
-    }
-
-    .services-grid,
-    .delivered-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      row-gap: 2.5rem;
-    }
-
-    .services-intro {
-      grid-column: 1 / span 4;
-    }
-
-    .services-intro .section-title {
-      margin-bottom: 1.5rem;
-    }
-
-    .services-intro p {
-      max-width: 28ch;
-      color: var(--ink);
-      font-size: var(--step-body);
-      line-height: 1.55;
-    }
-
-    .services-list {
-      grid-column: 6 / -1;
-    }
-
-    .service {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      column-gap: clamp(1.25rem, 2.4vw, 2.25rem);
-      align-items: start;
-      padding-block: clamp(1.35rem, 1.9vw, 1.75rem);
-      border-top: 1px solid var(--line);
-    }
-
-    .service:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .service h3 {
-      color: var(--ink);
-      font-size: clamp(1.55rem, 2.25vw, 2.15rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-
-    .service p {
-      max-width: 42ch;
-      color: var(--ink);
-      font-size: 1.0625rem;
-      line-height: 1.55;
-    }
-
-    .delivered-head {
-      grid-column: 1 / span 4;
-    }
-
-    .delivered-head .section-title {
-      margin-bottom: 1.5rem;
-    }
-
-    .delivered-note {
-      max-width: 25ch;
-      color: var(--ink);
-      font-size: var(--step-body);
-      line-height: 1.55;
-    }
-
-    .site-list {
-      grid-column: 5 / -1;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(1.5rem, 3vw, 3rem);
-      align-content: start;
-      list-style: none;
-    }
-
-    .site-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.35rem 1rem;
-      padding-block: 1.05rem 1.1rem;
-      border-top: 1px solid var(--line);
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-optical-sizing: auto;
-      font-size: clamp(1.5rem, 2.2vw, 2.15rem);
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.018em;
-      text-wrap: balance;
-    }
-
-    .site-item--wide {
-      grid-column: 1 / -1;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .site-kind {
-      color: var(--muted);
-      font-family: var(--font-text);
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1.4;
-      letter-spacing: 0;
-      white-space: nowrap;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      row-gap: 2.5rem;
-    }
-
-    .about-lead {
-      grid-column: 1 / span 5;
-    }
-
-    .about-lead .section-title {
-      margin-bottom: 1.75rem;
-    }
-
-    .about-statement {
-      max-width: 36ch;
-      color: var(--ink);
-      font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
-      line-height: 1.58;
-    }
-
-    .about-detail {
-      grid-column: 7 / -1;
-    }
-
-    .about-block {
-      display: grid;
-      grid-template-columns: minmax(7rem, 0.32fr) minmax(0, 1fr);
-      column-gap: clamp(1.25rem, 2.6vw, 2.5rem);
-      align-items: start;
-      padding-block: 1.55rem;
-      border-top: 1px solid var(--line);
-    }
-
-    .about-block:first-child {
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .about-block:last-child {
-      padding-bottom: 0;
-    }
-
-    .about-label {
-      color: var(--ink);
-      font-size: clamp(1.4rem, 1.8vw, 1.7rem);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-    }
-
-    .entry-title {
-      color: var(--ink);
-      font-size: 1.1875rem;
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    .entry-meta {
-      margin-top: 0.2rem;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.5;
-    }
-
-    .skills div {
-      display: grid;
-      grid-template-columns: 8.75rem minmax(0, 1fr);
-      column-gap: 1rem;
-      align-items: baseline;
-      padding-block: 0.34rem;
-    }
-
-    .skills dt {
-      color: var(--muted);
-      font-size: var(--step-small);
-      line-height: 1.55;
-    }
-
-    .skills dd {
-      color: var(--ink);
-      font-size: 1.0625rem;
-      line-height: 1.5;
-    }
-
-    .contact {
-      padding-block: var(--section-space) clamp(2.5rem, 4vw, 4rem);
-      background: var(--night);
-      color: var(--night-ink);
-    }
-
-    .contact ::selection {
-      background: var(--night-accent);
-      color: #1b0b0f;
-    }
-
-    .contact :focus-visible,
-    .site-footer :focus-visible {
-      outline-color: var(--night-accent);
-    }
-
-    .contact-top {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      align-items: end;
-      margin-bottom: clamp(2.75rem, 5.5vw, 5rem);
-    }
-
-    .contact-title {
-      grid-column: 1 / span 9;
-      color: var(--night-ink);
-      font-size: clamp(2.25rem, 6.4vw, 6rem);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-      font-weight: 400;
-    }
-
-    .contact-title .line {
-      display: block;
-      white-space: nowrap;
-    }
-
-    .contact-note {
-      grid-column: 10 / -1;
-      max-width: 27ch;
-      padding-bottom: 0.35rem;
-      color: var(--night-muted);
-      font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-      line-height: 1.55;
-    }
-
-    .contact-list {
-      border-top: 1px solid var(--night-line);
-      list-style: none;
-    }
-
-    .contact-list > li {
-      border-bottom: 1px solid var(--night-line);
-    }
-
-    .contact-link {
-      display: grid;
-      grid-template-columns: minmax(6rem, 2fr) minmax(0, 8fr) 1.75rem;
-      column-gap: clamp(1rem, 2.5vw, 2.75rem);
-      align-items: center;
-      padding-block: clamp(1.25rem, 2vw, 1.85rem);
-      color: var(--night-ink);
-      text-decoration: none;
-    }
-
-    .contact-label {
-      color: var(--night-muted);
-      font-size: var(--step-small);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    .contact-value {
-      min-width: 0;
-      font-family: var(--font-display);
-      font-optical-sizing: auto;
-      font-size: clamp(1.35rem, 2.4vw, 2.25rem);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      overflow-wrap: anywhere;
-      text-wrap: balance;
-      transition: color 0.25s var(--ease);
-    }
-
-    .contact-link--primary .contact-value {
-      font-size: clamp(2.2rem, 5vw, 4.5rem);
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-    }
-
-    .contact-arrow {
-      justify-self: end;
-      color: var(--night-muted);
-      font-family: var(--font-text);
-      font-size: 1.6rem;
-      line-height: 1;
-      transition: transform 0.3s var(--ease), color 0.25s var(--ease);
-    }
-
-    .contact-link:hover .contact-value,
-    .contact-link:focus-visible .contact-value {
-      color: var(--night-accent);
-    }
-
-    .contact-link:hover .contact-arrow,
-    .contact-link:focus-visible .contact-arrow {
-      color: var(--night-ink);
-      transform: translate(0.25rem, -0.25rem);
-    }
-
-    .contact-link:active .contact-value {
-      opacity: 0.8;
-    }
-
-    .site-footer {
-      padding-bottom: clamp(1.5rem, 2.4vw, 2rem);
-      background: var(--night);
-      color: var(--night-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 2rem;
-      padding-top: 1.35rem;
-      border-top: 1px solid var(--night-line);
-      font-size: var(--step-small);
-      line-height: 1.5;
-    }
-
-    .footer-inner p {
-      max-width: none;
-    }
-
-    .footer-inner a {
-      padding-block: 0.35rem;
-      color: var(--night-ink);
-      text-decoration: none;
-      transition: color 0.25s var(--ease);
-    }
-
-    .footer-inner a:hover {
-      color: var(--night-accent);
-      text-decoration: underline;
-      text-underline-offset: 0.28em;
-    }
-
-    .has-motion [data-reveal] {
-      opacity: 0;
-      transform: translate3d(0, 1.25rem, 0);
-      transition: opacity var(--reveal-time) var(--ease), transform var(--reveal-time) var(--ease);
-      transition-delay: var(--d, 0ms);
-    }
-
-    .has-motion [data-reveal].is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    @keyframes line-rise {
-      from {
-        transform: translate3d(0, 110%, 0);
-      }
-      to {
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    @keyframes flow-pulse {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0);
-      }
-      12% {
-        opacity: 1;
-      }
-      78% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(0, 2.3rem, 0);
-      }
-    }
-
-    .has-motion .hero-title .line {
-      overflow: hidden;
-      margin-bottom: -0.3em;
-      padding-bottom: 0.3em;
-    }
-
-    .has-motion .hero-title .line-inner {
-      animation: line-rise 0.85s var(--ease) both;
-    }
-
-    .has-motion .hero-title .line:nth-child(1) .line-inner {
-      animation-delay: 0.05s;
-    }
-
-    .has-motion .hero-title .line:nth-child(2) .line-inner {
-      animation-delay: 0.14s;
-    }
-
-    @media (max-width: 980px) {
-      .hero {
-        min-height: 0;
-      }
-
-      .hero-bottom {
-        row-gap: 2rem;
-        padding-top: clamp(2rem, 4.5vw, 3rem);
-      }
-
-      .hero-copy,
-      .hero-ledger {
-        grid-column: 1 / -1;
-      }
-
-      .section-head {
-        row-gap: 1rem;
-        align-items: start;
-      }
-
-      .section-title,
-      .section-note {
-        grid-column: 1 / -1;
-      }
-
-      .section-note {
-        max-width: 44ch;
-        padding-bottom: 0;
-      }
-
-      .hib {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: clamp(2rem, 5vw, 2.75rem);
-      }
-
-      .hib-fig {
-        width: 100%;
-        max-width: 30rem;
-      }
-
-      .work-row {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.55rem;
-      }
-
-      .services-intro,
-      .services-list,
-      .delivered-head,
-      .site-list,
-      .about-lead,
-      .about-detail {
-        grid-column: 1 / -1;
-      }
-
-      .services-intro p,
-      .delivered-note {
-        max-width: 44ch;
-      }
-
-      .delivered-grid {
-        row-gap: 2rem;
-      }
-
-      .contact-title,
-      .contact-note {
-        grid-column: 1 / -1;
-      }
-
-      .contact-note {
-        max-width: 44ch;
-        margin-top: 1.5rem;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .site-header-inner {
-        min-height: 0;
-        padding-block: 0.9rem 0.3rem;
-        row-gap: 0;
-      }
-
-      .wordmark {
-        padding-block: 0.2rem 0.5rem;
-      }
-
-      .primary-nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 0;
-      }
-
-      .primary-nav a {
-        padding-block: 0.85rem;
-      }
-
-      .service {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.5rem;
-      }
-
-      .about-block {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.85rem;
-      }
-
-      .contact-link {
-        grid-template-columns: minmax(0, 1fr) 1.75rem;
-        align-items: start;
-        padding-block: 1.35rem;
-      }
-
-      .contact-label {
-        display: none;
-      }
-
-      .contact-value {
-        grid-column: 1;
-        grid-row: 1;
-      }
-
-      .contact-arrow {
-        grid-column: 2;
-        grid-row: 1;
-        padding-top: 0.15em;
-      }
-    }
-
-    @media (max-width: 620px) {
-      .site-list {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .site-item--wide {
-        grid-column: auto;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .ledger-row {
-        grid-template-columns: minmax(5rem, 0.36fr) minmax(0, 1fr);
-        column-gap: 0.75rem;
-      }
-
-      .hib-facts > div {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.15rem;
-      }
-
-      .skills div {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.05rem;
-        padding-block: 0.45rem;
-      }
+      color-scheme: light;
+      --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --paper: #f3f1ec;
+      --ink: #100f12;
+      --red: #c5293a;
+      --white: #ffffff;
+      --edge: 3px solid var(--ink);
+      --margin: clamp(1rem, 2.2vw, 1.75rem);
+      --gutter: clamp(0.625rem, 1vw, 0.875rem);
+      --pad: clamp(1.25rem, 2.4vw, 2.25rem);
+      --display: clamp(3rem, 7vw, 6.5rem);
+      --heading: clamp(1.75rem, 2.7vw, 2.5rem);
+      --lead: clamp(1.1875rem, 1.6vw, 1.5rem);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+    main { overflow-x: clip; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    ::selection { background: var(--red); color: var(--white); }
+
+    h1, h2, h3, .wordmark, .sites, .fact dd { font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; word-spacing: 0.06em; }
+    h2 { font-size: var(--display); line-height: 0.92; text-wrap: balance; }
+    h3 { font-size: var(--heading); line-height: 1; text-wrap: balance; }
+    .lead { font-size: var(--lead); line-height: 1.4; }
+
+    .skip-link { position: absolute; left: var(--margin); top: -5rem; z-index: 10; padding: 0.75rem 1rem; background: var(--ink); color: var(--white); }
+    .skip-link:focus { top: var(--margin); }
+
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.125rem var(--margin); }
+    .wordmark { font-size: 1.625rem; line-height: 1; text-decoration: none; }
+    .primary-nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); font-weight: 600; }
+    .primary-nav a { padding: 0.5rem 0; text-decoration: none; }
+    .primary-nav a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+
+    /* The page is one manga page: inked panels with paper gutters between them. */
+    .page { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); padding: 0 var(--margin); }
+    .panel { position: relative; overflow: clip; border: var(--edge); padding: var(--pad); min-width: 0; }
+    .art { padding: 0; }
+    .ink { background: var(--ink); color: var(--white); }
+    .red { background: var(--red); color: var(--white); }
+    section + section { margin-top: clamp(5rem, 9vw, 8.5rem); }
+    .section-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(0.75rem, 1.6vw, 1.5rem); }
+    .section-head p { max-width: 24rem; }
+
+    .btn { display: inline-block; padding: 1rem 1.75rem; background: var(--red); color: var(--white); font-weight: 700; text-decoration: none; transition: background-color 0.2s ease, transform 0.2s var(--ease); }
+    .btn:hover { background: var(--ink); }
+    .ink .btn:hover { background: var(--white); color: var(--ink); }
+    .btn:active { transform: scale(0.97); }
+
+    /* Hero */
+    .hero { grid-template-rows: minmax(0, 1fr) auto; min-height: min(calc(100svh - 5.5rem), 56rem); }
+    .hero-copy { grid-column: span 7; container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+    .hero h1 { font-size: 15.2cqi; line-height: 0.88; }
+    .hero h1 span { display: block; white-space: nowrap; }
+    .hero-copy .lead { max-width: 34rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; font-weight: 600; }
+    .hero-art { grid-column: span 5; min-height: 20rem; }
+    .hero-art img { position: absolute; inset: 0; object-position: 50% 20%; }
+    .facts { grid-column: 1 / -1; display: grid; grid-template-columns: 4fr 3fr 5fr; gap: var(--gutter); }
+    .fact { padding-block: 1rem; }
+    .fact dd { font-size: 1.625rem; line-height: 1.1; }
+
+    /* Work */
+    .hib-copy { grid-column: span 7; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+    .hib-copy h3 { font-size: var(--display); line-height: 0.92; }
+    .hib-copy .lead { margin-top: 1rem; max-width: 36rem; }
+    .hib-copy dt, .skills dt { font-weight: 700; }
+    .hib-copy dl { max-width: 36rem; }
+    .hib-art { grid-column: span 5; min-height: 34rem; }
+    .hib-art img, .family img { position: absolute; inset: 0; }
+
+    .project { display: flex; flex-direction: column; gap: 0.75rem; }
+    .project p { max-width: 34rem; }
+    .project .stack { margin-top: auto; padding-top: 1.25rem; font-weight: 700; }
+    .banshawali { grid-column: span 7; grid-row: span 2; padding: 0; gap: 0; }
+    .banshawali .family { position: relative; flex: 1; min-height: 22rem; border-bottom: var(--edge); }
+    .banshawali .text { padding: var(--pad); }
+    .banshawali .text p:not(.stack) { margin-top: 0.75rem; }
+    .w3 { grid-column: span 3; } .w4 { grid-column: span 4; } .w5 { grid-column: span 5; } .w12 { grid-column: 1 / -1; }
+    .oss { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 2rem; align-items: center; }
+
+    /* Apps: a shelf of manga volumes, one open at a time. The spine keeps the title. */
+    .shelf { grid-column: 1 / -1; container-type: inline-size; display: flex; gap: var(--gutter); }
+    .book { --spine: calc((100cqw - 6 * var(--gutter)) / 14); flex: 1 1 0; height: 32rem; padding: 0; }
+    .book.is-open { flex-grow: 8; }
+    .book button { display: flex; align-items: center; width: var(--spine); height: 100%; padding: var(--pad) 0; border: 0; background: none; color: inherit; font: inherit; font-stretch: inherit; letter-spacing: inherit; word-spacing: inherit; text-transform: inherit; text-align: left; writing-mode: vertical-rl; cursor: pointer; }
+    .book h3 { height: 100%; }
+    .book button::after { content: ""; position: absolute; inset: 0; }
+    .book.is-open button::after { content: none; }
+    .book button:focus-visible { outline-offset: -8px; }
+    .book-body { position: absolute; inset: 0 auto 0 var(--spine); width: calc(var(--spine) * 7); visibility: hidden; }
+    .book.is-open .book-body { visibility: visible; }
+    .book-body > div { display: flex; flex-direction: column; gap: 1rem; height: 100%; padding: var(--pad); }
+    .book-body p { max-width: 34rem; }
+    .book-body .book-hook { max-width: none; margin-bottom: auto; font-size: clamp(2.5rem, 5.4cqi, 5rem); font-stretch: 62%; font-weight: 800; line-height: 0.95; text-transform: uppercase; text-wrap: balance; }
+    .book-hook + p { font-size: var(--lead); line-height: 1.4; }
+    .book .stack { font-weight: 700; }
+
+    /* Services */
+    .services-panel { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; gap: 3rem 2rem; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+    .services-panel > div > p { margin-top: 1.25rem; max-width: 22rem; }
+    .services-list { display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); }
+    .services-list p { margin-top: 0.5rem; max-width: 36rem; }
+
+    /* Websites delivered */
+    .sites { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--gutter); font-size: clamp(1.5rem, 3vw, 2.75rem); line-height: 1; }
+    .sites li { flex: 1 1 auto; border: var(--edge); padding: 0.7em 0.75em; transition: background-color 0.2s ease, color 0.2s ease; }
+    .sites li:hover { background: var(--ink); color: var(--white); }
+    .sites li:last-child { background: var(--red); color: var(--white); }
+
+    /* About */
+    .about-art { grid-column: span 4; min-height: 33rem; }
+    .about-art img { position: absolute; inset: 0; }
+    .about-copy { grid-column: span 8; }
+    .about-copy .lead { margin-top: 1.5rem; max-width: 40rem; }
+    .history { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-top: 2.5rem; }
+    .history h3, .skills h3 { margin-bottom: 0.625rem; }
+    .skills { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 9fr; gap: 1.5rem 2rem; }
+    .skills dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem 2rem; }
+
+    /* Contact */
+    .contact-copy { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem 2rem; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+    .contact-copy h2 { font-size: clamp(2.75rem, 7.6vw, 7.25rem); }
+    .contact-copy h2 span { display: block; }
+    .contact-copy h2 + p { margin-top: 1.5rem; max-width: 32rem; }
+    .contact-links { display: grid; gap: 1.25rem; align-content: end; }
+    .contact-links span { display: block; font-weight: 700; }
+    .contact-links a { font-size: var(--lead); overflow-wrap: anywhere; }
+    .contact-links a:hover { text-decoration-thickness: 4px; }
+
+    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding: 2rem var(--margin); }
+
+    /* Manga devices */
+    .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .contact-copy > :not(.lines) { position: relative; }
+    .contact-copy .lines { opacity: 0.22; }
+    .sfx { position: absolute; font: 800 clamp(2.5rem, 4.6vw, 4.25rem)/1 "Baloo 2", "Nirmala UI", sans-serif; color: var(--paper); -webkit-text-stroke: 0.16em var(--ink); paint-order: stroke fill; rotate: -9deg; pointer-events: none; }
+    .sfx-tea { left: 5%; top: 49%; }
+    .sfx-pay { left: 47%; top: 21%; rotate: 8deg; }
+    .sfx-type { left: 5%; top: 5%; font-size: clamp(2rem, 3vw, 2.75rem); }
+    .sfx-type-2 { left: 34%; top: 3%; rotate: 5deg; }
+
+    /* The dive. Without motion it is a still spread with its caption. */
+    .dive-stage { position: relative; background: var(--ink); color: var(--white); }
+    .dive-stage .lines, .dive-phone { display: none; }
+    .dive-world { height: auto; }
+    .dive-see, .dive-build { padding: var(--pad) var(--margin); }
+    .dive-see { padding-bottom: 0; }
+    .dive-build { padding-top: 0; }
+    .dive-line { font-size: var(--display); font-stretch: 62%; font-weight: 800; line-height: 0.92; letter-spacing: -0.01em; word-spacing: 0.06em; text-transform: uppercase; }
+    .dive-steps { display: flex; flex-wrap: wrap; gap: var(--gutter); margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .dive-steps li { padding: 0.7rem 1.1rem; background: var(--paper); color: var(--ink); border: var(--edge); font-weight: 700; }
+
+    .has-motion .dive { height: 420vh; }
+    .has-motion .dive-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+    .has-motion .dive-stage .lines { display: block; }
+    .has-motion .dive-world { position: absolute; inset: 0; height: 100%; will-change: transform; }
+    .has-motion .dive-phone { display: block; position: absolute; left: 0; top: 0; width: max(105vh, 60vw); aspect-ratio: 1; box-shadow: 0 0 0 200vmax var(--red); will-change: transform; }
+    .has-motion .dive-see { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 46vh; font-size: clamp(3.5rem, 9.5vw, 10rem); white-space: nowrap; pointer-events: none; -webkit-text-stroke: 0.12em var(--ink); paint-order: stroke fill; }
+    .has-motion .dive-see span:first-child { justify-self: end; }
+    .has-motion .dive-build { position: absolute; inset: auto 0 0; padding-bottom: clamp(1.5rem, 5vh, 3.5rem); }
+    .has-motion .dive-line { width: fit-content; padding: 0.22em 0.3em 0.18em; background: var(--ink); font-size: clamp(2.5rem, 6.4vw, 7rem); opacity: 0; transition: opacity 0.15s linear; }
+    .has-motion .dive-line.is-visible { opacity: 1; }
+    .has-motion .dive-steps { margin-top: var(--gutter); }
+    .has-motion .dive-steps li { opacity: 0; scale: 1.9; rotate: -5deg; transition: scale 0.45s var(--ease), rotate 0.45s var(--ease), opacity 0.12s linear; }
+    .has-motion .dive-steps .is-visible { opacity: 1; scale: 1; rotate: 0deg; }
+
+    /* Ink floods a panel on hover */
+    .project:not(.banshawali) { isolation: isolate; transition: color 0.25s ease; }
+    .project:not(.banshawali)::before { content: ""; position: absolute; z-index: -1; inset: -1px -30%; background: var(--ink); transform: translateX(-102%) skewX(-14deg); transition: transform 0.55s var(--ease); }
+    @media (hover: hover) {
+      .project:not(.banshawali):hover { color: var(--white); }
+      .project:not(.banshawali):hover::before { transform: skewX(-14deg); }
+    }
+
+    /* Motion: only when script runs and the visitor allows it. Everything comes to rest. */
+    .has-motion [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity 0.6s var(--ease) var(--d, 0ms), transform 0.8s var(--ease) var(--d, 0ms), color 0.25s ease; }
+    .has-motion .project[data-reveal] { transform: translateY(56px) rotate(-1.6deg); }
+    .has-motion .is-visible[data-reveal] { opacity: 1; transform: none; }
+
+    .has-motion .word { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; }
+    .has-motion .char { display: inline-block; transform: translateY(115%) skewY(9deg); transition: transform 0.75s var(--ease) calc(var(--i) * 18ms); }
+    .has-motion .is-visible .char { transform: none; }
+
+    /* Volumes drop onto the shelf, then slide open like doors. */
+    .has-motion .book[data-reveal] { transform: translateY(-70px) rotate(4deg); transition: opacity 0.25s linear var(--d, 0ms), transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d, 0ms), flex-grow 0.6s var(--ease); }
+    .has-motion .book.is-visible[data-reveal] { transform: none; }
+    .has-motion .book-body p { opacity: 0; transform: translateX(70px); }
+    .has-motion .is-open .book-body p { opacity: 1; transform: none; transition: opacity 0.3s linear 0.12s, transform 0.7s var(--ease) 0.12s; }
+    .has-motion .is-open .book-body p + p { transition-delay: 0.2s; }
+    @media (hover: hover) { .has-motion .book button { transition: translate 0.3s var(--ease); } .has-motion .book:not(.is-open):hover button { translate: 0 -10px; } }
+
+    /* An ink slab crosses the panel and leaves the picture behind it. The clip sits on the
+       image: a fully clipped panel would never count as "in view". */
+    .has-motion .art[data-reveal] { opacity: 1; transform: none; }
+    .has-motion .art::after { content: ""; position: absolute; inset: 0 -30%; background: var(--ink); transform: translateX(-125%) skewX(-14deg); }
+    .has-motion .art.is-visible::after { transform: translateX(125%) skewX(-14deg); transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+    .has-motion .art img { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); scale: 1.1; transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+    .has-motion .art.is-visible img { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); }
+
+    /* Hero: the figure rises through the speed lines, then follows the pointer. */
+    .has-motion .hero-art::after { content: none; }
+    .has-motion .hero-art img { clip-path: none; scale: 1.05; transform-origin: 50% 100%; transform: translateY(100%); transition: transform 0.9s var(--ease); }
+    .has-motion .hero-art.is-visible img { clip-path: none; transform: translate(var(--px, 0), var(--py, 0)); }
+
+    .has-motion .sfx { opacity: 0; scale: 2.6; transition: scale 0.45s var(--ease) 0.7s, opacity 0.12s linear 0.7s; }
+    .has-motion .sfx-type-2 { transition-delay: 0.95s; }
+    .has-motion .is-visible .sfx { opacity: 1; scale: 1; }
+
+    @supports (animation-timeline: view()) {
+      .has-motion .art:not(.hero-art) img { animation: drift linear both; animation-timeline: view(); }
+      @keyframes drift { from { translate: 0 -4%; } to { translate: 0 4%; } }
+    }
+
+    @media (max-width: 860px) {
+      .hero { min-height: 0; grid-template-rows: none; }
+      .hero-copy, .hero-art, .hib-copy, .hib-art, .banshawali, .w3, .w4, .w5, .about-art, .about-copy { grid-column: 1 / -1; }
+      .hero-art, .hib-art, .about-art { min-height: 0; aspect-ratio: 1; }
+      .about-art { order: 1; }
+      .skills { order: 2; }
+      .banshawali .family { min-height: 0; flex: none; aspect-ratio: 4 / 3; }
+      .hero h1 { font-size: 15.2cqi; }
+      .has-motion .dive-see { grid-template-columns: 1fr; align-content: space-between; justify-items: center; padding-block: 9svh; font-size: clamp(4rem, 19vw, 9rem); }
+      .has-motion .dive-see span:first-child { justify-self: center; }
+      .has-motion .dive-steps li { padding: 0.45rem 0.8rem; }
+      .shelf { flex-direction: column; }
+      .book, .book.is-open { flex: none; height: auto; }
+      .book h3 { height: auto; }
+      .book button { width: 100%; height: auto; padding: 1rem 1.25rem; writing-mode: horizontal-tb; }
+      .book-body { position: static; width: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+      .book.is-open .book-body { grid-template-rows: 1fr; }
+      .book-body > div { min-height: 0; height: auto; overflow: hidden; padding-block: 0; }
+      .book-body .book-hook { margin-top: 0.5rem; font-size: clamp(2.5rem, 11cqi, 4rem); }
+      .book-body p:last-child { margin-bottom: var(--pad); }
+      .oss, .services-panel, .contact-copy, .skills { grid-template-columns: minmax(0, 1fr); }
+      .w3 .stack, .w4 .stack, .w5 .stack { margin-top: 0; padding-top: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .site-header { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .primary-nav { width: 100%; justify-content: space-between; }
+      .hero-copy { gap: 1.5rem; }
+      .facts { grid-template-columns: 5fr 4fr; }
+      .fact:last-child { grid-column: 1 / -1; }
+      .history { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .skip-link,
-      .has-motion [data-reveal] {
-        transition: none !important;
-      }
-
-      .has-motion [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .has-motion .hero-title .line {
-        overflow: visible;
-        margin-bottom: 0;
-        padding-bottom: 0;
-      }
-
-      .has-motion .hero-title .line-inner {
-        animation: none !important;
-        transform: none !important;
-      }
-
-      .has-motion .flow-pulse {
-        animation: none !important;
-        opacity: 0 !important;
-      }
-    }
-
-    @media print {
-      .skip-link {
-        display: none;
-      }
-
-      .hero {
-        min-height: 0;
-      }
-
-      .has-motion [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .has-motion .hero-title .line {
-        overflow: visible;
-      }
-
-      .has-motion .hero-title .line-inner {
-        animation: none !important;
-        transform: none !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -1318,324 +280,468 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap site-header-inner">
-      <a class="wordmark" href="#top">Komal Krishna Shrestha</a>
-      <nav class="primary-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+    <a class="wordmark" href="#top">Komal Krishna Shrestha</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#apps">Apps</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <h1 class="hero-title" id="hero-title">
-        <span class="line"><span class="line-inner">Backends for</span></span>
-        <span class="line"><span class="line-inner">public services.</span></span>
-      </h1>
-
-      <div class="hero-bottom">
-        <div class="hero-copy">
-          <p class="hero-lede" data-reveal style="--d: 120ms">I’m Komal Krishna Shrestha, a backend developer in Biratnagar, Nepal. For 3+ years I’ve built production web systems and REST APIs for government, education, healthcare and cooperative organisations.</p>
-          <div class="hero-actions" data-reveal style="--d: 200ms">
+    <section class="page hero" aria-labelledby="hero-title">
+      <div class="panel hero-copy">
+        <h1 id="hero-title" data-split><span>Backends for</span> <span>public services.</span></h1>
+        <div data-reveal style="--d: 120ms">
+          <p class="lead">I’m Komal Krishna Shrestha, a backend developer in Biratnagar, Nepal. For 3+ years I’ve built production web systems and REST APIs for government, education, healthcare and cooperative organisations.</p>
+          <div class="hero-actions">
             <a class="btn" href="mailto:komalstha0000@gmail.com">Email me</a>
-            <a class="hero-link" href="#work">See the work</a>
+            <a href="#work">See the work</a>
           </div>
         </div>
+      </div>
+      <div class="panel art red hero-art" data-reveal>
+        <canvas class="lines" data-lines="16,15,18" aria-hidden="true"></canvas>
+        <img src="assets/hero.webp" width="1100" height="1375" fetchpriority="high" alt="Manga drawing of Komal Krishna Shrestha with a laptop and a glass of milk tea, with Himalayan peaks behind.">
+        <span class="sfx sfx-tea" lang="ne" aria-hidden="true">सुरुप्प!</span>
+      </div>
+      <dl class="facts" aria-label="At a glance">
+        <div class="panel fact" data-reveal style="--d: 160ms"><dt>Based in</dt><dd>Biratnagar, Nepal</dd></div>
+        <div class="panel fact" data-reveal style="--d: 230ms"><dt>Experience</dt><dd>3+ years</dd></div>
+        <div class="panel fact ink" data-reveal style="--d: 300ms"><dt>Project based, March 2023 to present</dt><dd>NeedTechnosoft</dd></div>
+      </dl>
+    </section>
 
-        <dl class="hero-ledger" aria-label="At a glance" data-reveal style="--d: 170ms">
-          <div class="ledger-row">
-            <dt>Based in</dt>
-            <dd>Biratnagar, Nepal</dd>
+    <section class="dive" aria-labelledby="dive-title">
+      <div class="dive-stage">
+        <img class="dive-world" src="assets/machine.webp" width="2400" height="1350" loading="lazy" alt="Manga spread of a vast hall of pagoda-shaped server towers, gears and cables, with Komal at the controls in the centre.">
+        <canvas class="lines" data-lines="243,241,236" aria-hidden="true"></canvas>
+        <div class="dive-phone" aria-hidden="true"><img src="assets/phone.webp" width="1800" height="1800" loading="lazy" alt=""></div>
+        <h2 class="dive-see" id="dive-title"><span>You see</span> <span>one tap.</span></h2>
+        <div class="dive-build">
+          <p class="dive-line" data-split>I build what is behind it.</p>
+          <ol class="dive-steps" role="list">
+            <li>The payment request</li>
+            <li>The gateway callback</li>
+            <li>The ledger entry</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <h2 id="work-title" data-split>Selected work</h2>
+        <p data-reveal style="--d: 80ms">Production systems, open-source tools and products in development.</p>
+      </header>
+
+      <article class="panel ink hib-copy" aria-labelledby="hib-title">
+        <div data-reveal>
+          <h3 id="hib-title" data-split>HIB e-Portal</h3>
+          <p class="lead">A government health insurance portal built with Laravel 11. It has role-based dashboards, Nepali-language text, two payment gateways and server-side callback handling.</p>
+        </div>
+        <div data-reveal style="--d: 90ms">
+          <dl>
+            <dt>Built with</dt>
+            <dd>Laravel 11, eSewa ePay v2, connectIPS, nginx, PHP-FPM, IIS</dd>
+          </dl>
+          <div class="hero-actions"><a class="btn" href="https://eportal.hib.gov.np">Visit eportal.hib.gov.np</a></div>
+        </div>
+      </article>
+      <div class="panel art red hib-art" data-reveal>
+        <img src="assets/clinic.webp" width="1100" height="1375" loading="lazy" alt="Manga drawing of a mother and child at a health post counter, paying with a phone.">
+        <span class="sfx sfx-pay" lang="ne" aria-hidden="true">टिङ!</span>
+      </div>
+
+      <article class="panel project banshawali" data-reveal>
+        <div class="family"><img src="assets/family.webp" width="1200" height="900" loading="lazy" alt="Manga drawing of a grandmother showing her grandchild old family photographs."></div>
+        <div class="text">
+          <h3>Banshawali</h3>
+          <p>A family tree SaaS in active development.</p>
+          <p class="stack">Laravel, PostgreSQL, Redis, Docker</p>
+        </div>
+      </article>
+      <article class="panel project w5 red" data-reveal style="--d: 80ms">
+        <h3>Nepali Pay</h3>
+        <p>Open-source payment SDKs for Khalti, eSewa and connectIPS, for Node.js and PHP. In pre-release.</p>
+        <p class="stack">Node.js, PHP, open source</p>
+      </article>
+      <article class="panel project w5" data-reveal style="--d: 160ms">
+        <h3>HIB Insurance Mobile App API</h3>
+        <p>REST API for an Ionic Angular app.</p>
+        <p class="stack">Laravel 12, REST API</p>
+      </article>
+      <article class="panel project w5" data-reveal>
+        <h3>Sales and Ledger System</h3>
+        <p>A sales and ledger system where every balance is derived from recorded transactions.</p>
+        <p class="stack">Laravel 11</p>
+      </article>
+      <article class="panel project w4" data-reveal style="--d: 80ms">
+        <h3>Real-time Timer and Payroll App</h3>
+        <p>A real-time timer and payroll app.</p>
+        <p class="stack">Node.js, Ionic</p>
+      </article>
+      <article class="panel project w3" data-reveal style="--d: 160ms">
+        <h3>WebCraft Agent</h3>
+        <p>A scheduled AI system that generates websites.</p>
+        <p class="stack">AI workflow automation</p>
+      </article>
+      <article class="panel ink oss w12" data-reveal>
+        <h3>Open source</h3>
+        <div>
+          <p class="lead">Merged pull requests to uutils/coreutils, Compiler Explorer, Stryker.NET, ACadSharp, AlaSQL and Nepali date libraries. <a href="https://github.com/komal0000">See my GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="apps" aria-labelledby="apps-title">
+      <header class="section-head">
+        <h2 id="apps-title" data-split>Apps I build</h2>
+        <p data-reveal style="--d: 80ms">Desktop, mobile and AI projects. Pick a book to open it.</p>
+      </header>
+      <div class="shelf">
+        <article class="panel book ink is-open" data-reveal style="--d: 0ms">
+          <h3><button type="button" aria-expanded="true" aria-controls="book-openclip">OpenClip</button></h3>
+          <div class="book-body" id="book-openclip"><div>
+            <p class="book-hook">Four coding agents. One window.</p>
+            <p>A desktop app that runs Claude Code, Codex, Gemini and OpenCode side by side. The agents share a memory, and a lead agent can hand work to helpers.</p>
+            <p class="stack">TypeScript, Electron, MCP</p>
+          </div></div>
+        </article>
+        <article class="panel book" data-reveal style="--d: 70ms">
+          <h3><button type="button" aria-expanded="false" aria-controls="book-nepali-voice-typing">Nepali Voice Typing</button></h3>
+          <div class="book-body" id="book-nepali-voice-typing"><div>
+            <p class="book-hook">Speak Nepali. It types.</p>
+            <p>A Windows app that types Nepali speech into any program. Hold Ctrl and Space, talk, and let go. It removes the filler sounds first.</p>
+            <p class="stack">Python, Google Gemini</p>
+          </div></div>
+        </article>
+        <article class="panel book red" data-reveal style="--d: 140ms">
+          <h3><button type="button" aria-expanded="false" aria-controls="book-opendesk">OpenDesk</button></h3>
+          <div class="book-body" id="book-opendesk"><div>
+            <p class="book-hook">Your other PC, from here.</p>
+            <p>Remote desktop for Windows. The two PCs connect directly when their networks allow it. The host approves every viewer.</p>
+            <p class="stack">C#, WebRTC, H.264</p>
+          </div></div>
+        </article>
+        <article class="panel book" data-reveal style="--d: 210ms">
+          <h3><button type="button" aria-expanded="false" aria-controls="book-flight-tracker">Flight Tracker</button></h3>
+          <div class="book-body" id="book-flight-tracker"><div>
+            <p class="book-hook">From ticket to live plane.</p>
+            <p>An Android app that reads your ticket on the phone, finds the plane on a live map and warns you when it comes near. For Nepali domestic flights.</p>
+            <p class="stack">Kotlin, Python, FastAPI</p>
+            <p><a href="https://github.com/komal0000/PlaneTickerTracker">See the Flight Tracker code</a></p>
+          </div></div>
+        </article>
+        <article class="panel book ink" data-reveal style="--d: 280ms">
+          <h3><button type="button" aria-expanded="false" aria-controls="book-support-assistant">Support Assistant</button></h3>
+          <div class="book-body" id="book-support-assistant"><div>
+            <p class="book-hook">It answers, or it asks a person.</p>
+            <p>A customer support chat that answers only from your documents, in English, Nepali and Romanized Nepali. When it does not know, it makes a ticket for staff.</p>
+            <p class="stack">Python, FastAPI, pgvector</p>
+          </div></div>
+        </article>
+        <article class="panel book" data-reveal style="--d: 350ms">
+          <h3><button type="button" aria-expanded="false" aria-controls="book-nimbus-chat">Nimbus Chat</button></h3>
+          <div class="book-body" id="book-nimbus-chat"><div>
+            <p class="book-hook">Chat on the web and the phone.</p>
+            <p>Private and group messages with real accounts, photos, files and read receipts. The web app and the Flutter app use one server.</p>
+            <p class="stack">Node.js, React, Flutter, Tencent Chat</p>
+          </div></div>
+        </article>
+        <article class="panel book red" data-reveal style="--d: 420ms">
+          <h3><button type="button" aria-expanded="false" aria-controls="book-docmaker">DocMaker</button></h3>
+          <div class="book-body" id="book-docmaker"><div>
+            <p class="book-hook">Manuals for ERP software.</p>
+            <p>A documentation system with live preview, review steps, version history and static HTML builds. Built with a teammate.</p>
+            <p class="stack">Laravel 13, Tailwind CSS</p>
+            <p><a href="https://github.com/komal0000/docMaker">See the DocMaker code</a></p>
+          </div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="services" aria-labelledby="services-title">
+      <div class="panel red services-panel">
+        <div>
+          <h2 id="services-title" data-split>Services</h2>
+          <p class="lead" data-reveal>Backend work, from the API to the server it runs on.</p>
+        </div>
+        <div class="services-list">
+          <div data-reveal>
+            <h3>Laravel backends and REST APIs</h3>
+            <p>Laravel 11 and 12 systems, including the HIB e-Portal and the mobile app API behind it.</p>
           </div>
-          <div class="ledger-row">
-            <dt>Experience</dt>
-            <dd>3+ years</dd>
+          <div data-reveal>
+            <h3>Nepali payment gateway integration</h3>
+            <p>eSewa ePay v2 and connectIPS, including server-side callback handling.</p>
           </div>
-          <div class="ledger-row">
-            <dt>Current</dt>
-            <dd>NeedTechnosoft, project based, March 2023 to present</dd>
+          <div data-reveal>
+            <h3>Deployment</h3>
+            <p>Linux, nginx, PHP-FPM, Docker and IIS reverse proxy.</p>
           </div>
+          <div data-reveal>
+            <h3>AI workflow automation</h3>
+            <p>Scheduled AI systems that generate websites, as in WebCraft Agent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="websites" aria-labelledby="delivered-title">
+      <header class="section-head">
+        <h2 id="delivered-title" data-split>Websites delivered</h2>
+        <p data-reveal style="--d: 80ms">Client websites, including one Shopify store.</p>
+      </header>
+      <ul class="sites" role="list">
+        <li data-reveal>Nobel Medical College</li>
+        <li data-reveal>Purbanchal University School of Engineering</li>
+        <li data-reveal>JONMC</li>
+        <li data-reveal>SK Foundation</li>
+        <li data-reveal>Sabal SK KSS</li>
+        <li data-reveal>Arniko Foundation</li>
+        <li data-reveal>Aathmauja Co-op</li>
+        <li data-reveal>Cleanway NZ</li>
+        <li data-reveal>BellaGlo, on Shopify</li>
+      </ul>
+    </section>
+
+    <section class="page" id="about" aria-labelledby="about-title">
+      <div class="panel art red about-art" data-reveal>
+        <img src="assets/desk.webp" width="1100" height="1375" loading="lazy" alt="Manga drawing of Komal working at a desk at night, seen from behind.">
+        <span class="sfx sfx-type" lang="ne" aria-hidden="true">ट्याक</span>
+        <span class="sfx sfx-type sfx-type-2" lang="ne" aria-hidden="true">ट्याक!</span>
+      </div>
+      <div class="panel about-copy">
+        <h2 id="about-title" data-split>About</h2>
+        <p class="lead" data-reveal style="--d: 80ms">I work on the parts users don’t see: Laravel backends, REST APIs, payment callbacks and deployments. For 3+ years I’ve built production web systems for government, education, healthcare and cooperative organisations in Nepal.</p>
+        <div class="history">
+          <div data-reveal>
+            <h3>Experience</h3>
+            <p><strong>NeedTechnosoft</strong><br>Biratnagar, project based, March 2023 to present</p>
+          </div>
+          <div data-reveal style="--d: 80ms">
+            <h3>Education</h3>
+            <p><strong>BSc IT, Purbanchal University</strong><br>Biratnagar, 2021 to 2025</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel skills" data-reveal>
+        <h3>Skills</h3>
+        <dl>
+          <div><dt>Languages</dt><dd>PHP, Python, JavaScript, SQL</dd></div>
+          <div><dt>Frameworks</dt><dd>Laravel, Django, FastAPI, Node.js</dd></div>
+          <div><dt>Data</dt><dd>MySQL, PostgreSQL, Redis, SQLite</dd></div>
+          <div><dt>Operations</dt><dd>Docker, nginx, GitHub Actions</dd></div>
+          <div><dt>Frontend and mobile</dt><dd>Angular, React, Vue 3, React Native, Ionic</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="section work" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
-          <p class="section-note" data-reveal style="--d: 80ms">Production systems, open-source tools and products in development.</p>
-        </header>
-
-        <article class="hib" aria-labelledby="hib-title" data-reveal>
-          <div class="hib-copy">
-            <h3 class="hib-title" id="hib-title">HIB e-Portal</h3>
-            <p class="hib-subtitle">Government health insurance portal</p>
-            <p class="hib-desc">A government health insurance portal built with Laravel 11. It has role-based dashboards, Nepali-language text, two payment gateways and server-side callback handling.</p>
-
-            <dl class="hib-facts">
-              <div>
-                <dt>Stack</dt>
-                <dd>Laravel 11, eSewa ePay v2, connectIPS, nginx, PHP-FPM, IIS</dd>
-              </div>
-              <div>
-                <dt>Built</dt>
-                <dd>Role-based dashboards, Nepali-language text, two payment gateways, server-side callback handling</dd>
-              </div>
-            </dl>
-
-            <a class="hib-link" href="https://eportal.hib.gov.np">Visit eportal.hib.gov.np <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <figure class="hib-fig" aria-labelledby="flow-title">
-            <figcaption class="flow-title" id="flow-title">Payment route</figcaption>
-            <div class="flow-gateways">
-              <div class="flow-gateway">
-                <span>Gateway</span>
-                <strong>eSewa ePay v2</strong>
-              </div>
-              <div class="flow-gateway">
-                <span>Gateway</span>
-                <strong>connectIPS</strong>
-              </div>
-            </div>
-
-            <svg class="flow-merge" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M100 0V20H300V0M200 20V40" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-              <circle cx="200" cy="20" r="2.5" fill="var(--night-accent)"/>
-            </svg>
-
-            <div class="flow-core">
-              <span class="flow-core-name">HIB e-Portal</span>
-              <span class="flow-core-meta">Laravel 11</span>
-            </div>
-
-            <div class="flow-down" aria-hidden="true">
-              <span class="flow-pulse"></span>
-            </div>
-
-            <div class="flow-out">Server-side callback handling</div>
-          </figure>
-        </article>
-
-        <ul class="work-list" role="list">
-          <li class="work-row" data-reveal>
-            <h3>HIB Insurance Mobile App API</h3>
-            <p>Laravel 12 REST API for an Ionic Angular app.</p>
-            <p class="work-meta">Laravel 12, REST API</p>
-          </li>
-          <li class="work-row" data-reveal>
-            <h3>Banshawali</h3>
-            <p>A family tree SaaS in active development, built with Laravel, PostgreSQL, Redis and Docker.</p>
-            <p class="work-meta">Laravel, PostgreSQL, Redis, Docker</p>
-          </li>
-          <li class="work-row" data-reveal>
-            <h3>Nepali Pay</h3>
-            <p>Open-source payment SDKs for Khalti, eSewa and connectIPS, for Node.js and PHP. In pre-release.</p>
-            <p class="work-meta">Node.js, PHP, open source</p>
-          </li>
-          <li class="work-row" data-reveal>
-            <h3>Sales and Ledger System</h3>
-            <p>A Laravel 11 sales and ledger system where every balance is derived from recorded transactions.</p>
-            <p class="work-meta">Laravel 11</p>
-          </li>
-          <li class="work-row" data-reveal>
-            <h3>Real-time Timer and Payroll App</h3>
-            <p>A real-time timer and payroll app built with Node.js and Ionic.</p>
-            <p class="work-meta">Node.js, Ionic</p>
-          </li>
-          <li class="work-row" data-reveal>
-            <h3>WebCraft Agent</h3>
-            <p>A scheduled AI system that generates websites.</p>
-            <p class="work-meta">AI workflow automation</p>
-          </li>
-          <li class="work-row" data-reveal>
-            <h3>Open source</h3>
-            <p>Merged pull requests to uutils/coreutils, Compiler Explorer, Stryker.NET, ACadSharp, AlaSQL and Nepali date libraries.</p>
-            <p class="work-meta"><a href="https://github.com/komal0000">GitHub <span aria-hidden="true">↗</span></a></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section--band services" id="services" aria-labelledby="services-title">
-      <div class="wrap services-grid">
-        <div class="services-intro">
-          <h2 class="section-title" id="services-title" data-reveal>Services</h2>
-          <p data-reveal style="--d: 80ms">Backend work, from the API to the server it runs on.</p>
+    <section class="page" id="contact" aria-labelledby="contact-title">
+      <div class="panel ink contact-copy">
+        <canvas class="lines" data-lines="255,255,255" aria-hidden="true"></canvas>
+        <div>
+          <h2 id="contact-title" data-split><span>Let’s talk about</span> <span>your backend.</span></h2>
+          <p class="lead" data-reveal style="--d: 90ms">Building a Laravel backend, a payment flow or an API? Tell me what it needs to do.</p>
         </div>
-
-        <div class="services-list">
-          <article class="service" data-reveal>
-            <h3>Laravel backends and REST APIs</h3>
-            <p>Laravel 11 and 12 systems, including the HIB e-Portal and the mobile app API behind it.</p>
-          </article>
-          <article class="service" data-reveal>
-            <h3>Nepali payment gateway integration</h3>
-            <p>eSewa ePay v2 and connectIPS, including server-side callback handling.</p>
-          </article>
-          <article class="service" data-reveal>
-            <h3>Deployment</h3>
-            <p>Linux, nginx, PHP-FPM, Docker and IIS reverse proxy.</p>
-          </article>
-          <article class="service" data-reveal>
-            <h3>AI workflow automation</h3>
-            <p>Scheduled AI systems that generate websites, as in WebCraft Agent.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section delivered" id="websites" aria-labelledby="delivered-title">
-      <div class="wrap delivered-grid">
-        <div class="delivered-head">
-          <h2 class="section-title" id="delivered-title" data-reveal>Websites delivered</h2>
-          <p class="delivered-note" data-reveal style="--d: 80ms">Client websites, including one Shopify store.</p>
-        </div>
-
-        <ul class="site-list" role="list">
-          <li class="site-item" data-reveal><span class="site-name">Nobel Medical College</span></li>
-          <li class="site-item" data-reveal><span class="site-name">Purbanchal University School of Engineering</span></li>
-          <li class="site-item" data-reveal><span class="site-name">JONMC</span></li>
-          <li class="site-item" data-reveal><span class="site-name">SK Foundation</span></li>
-          <li class="site-item" data-reveal><span class="site-name">Sabal SK KSS</span></li>
-          <li class="site-item" data-reveal><span class="site-name">Arniko Foundation</span></li>
-          <li class="site-item" data-reveal><span class="site-name">Aathmauja Co-op</span></li>
-          <li class="site-item" data-reveal><span class="site-name">Cleanway NZ</span></li>
-          <li class="site-item site-item--wide" data-reveal><span class="site-name">BellaGlo</span><span class="site-kind">Shopify store</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-lead">
-          <h2 class="section-title" id="about-title" data-reveal>About</h2>
-          <p class="about-statement" data-reveal style="--d: 80ms">I work on the parts users don’t see: Laravel backends, REST APIs, payment callbacks and deployments. For 3+ years I’ve built production web systems for government, education, healthcare and cooperative organisations in Nepal.</p>
-        </div>
-
-        <div class="about-detail">
-          <div class="about-block" data-reveal>
-            <h3 class="about-label">Experience</h3>
-            <div class="entry">
-              <p class="entry-title">NeedTechnosoft</p>
-              <p class="entry-meta">Biratnagar, project based, March 2023 to present</p>
-            </div>
-          </div>
-
-          <div class="about-block" data-reveal>
-            <h3 class="about-label">Education</h3>
-            <div class="entry">
-              <p class="entry-title">BSc IT, Purbanchal University</p>
-              <p class="entry-meta">Biratnagar, 2021 to 2025</p>
-            </div>
-          </div>
-
-          <div class="about-block" data-reveal>
-            <h3 class="about-label">Skills</h3>
-            <dl class="skills">
-              <div>
-                <dt>Languages</dt>
-                <dd>PHP, Python, JavaScript, SQL</dd>
-              </div>
-              <div>
-                <dt>Frameworks</dt>
-                <dd>Laravel, Django, FastAPI, Node.js</dd>
-              </div>
-              <div>
-                <dt>Data</dt>
-                <dd>MySQL, PostgreSQL, Redis, SQLite</dd>
-              </div>
-              <div>
-                <dt>Operations</dt>
-                <dd>Docker, nginx, GitHub Actions</dd>
-              </div>
-              <div>
-                <dt>Frontend and mobile</dt>
-                <dd>Angular, React, Vue 3, React Native, Ionic</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact-top">
-          <h2 class="contact-title" id="contact-title" data-reveal><span class="line">Let’s talk about</span> <span class="line">your backend.</span></h2>
-          <p class="contact-note" data-reveal style="--d: 90ms">Building a Laravel backend, a payment flow or an API? Tell me what it needs to do.</p>
-        </div>
-
-        <ul class="contact-list" role="list">
-          <li data-reveal>
-            <a class="contact-link contact-link--primary" href="mailto:komalstha0000@gmail.com">
-              <span class="contact-label">Email</span>
-              <span class="contact-value">komalstha0000@gmail.com</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="contact-link" href="https://github.com/komal0000">
-              <span class="contact-label">GitHub</span>
-              <span class="contact-value">github.com/komal0000</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="contact-link" href="https://www.linkedin.com/in/komal-shrestha-227887276">
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">linkedin.com/in/komal-shrestha-227887276</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
+        <ul class="contact-links" role="list">
+          <li data-reveal><span>Email</span><a href="mailto:komalstha0000@gmail.com">komalstha0000@gmail.com</a></li>
+          <li data-reveal><span>GitHub</span><a href="https://github.com/komal0000">github.com/komal0000</a></li>
+          <li data-reveal><span>LinkedIn</span><a href="https://www.linkedin.com/in/komal-shrestha-227887276">linkedin.com/in/komal-shrestha-227887276</a></li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>Komal Krishna Shrestha, backend developer in Biratnagar, Nepal.</p>
-      <a href="#top">Back to top ↑</a>
-    </div>
+    <p>Komal Krishna Shrestha, backend developer in Biratnagar, Nepal.</p>
+    <a href="#top">Back to top</a>
   </footer>
 
   <script>
     (function () {
       var root = document.documentElement;
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var bursts = new Map();
 
-      if (reduce || !("IntersectionObserver" in window)) {
-        return;
+      /* Manga focus lines. They redraw about 14 times a second while excited, like hand-drawn
+         frames, then stop on a calm frame, so an idle page costs nothing. */
+      function speedLines(canvas) {
+        var ctx = canvas.getContext("2d");
+        var rgb = canvas.dataset.lines;
+        var power = 0, last = 0, running = false;
+
+        function draw() {
+          var w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+          if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgb(" + rgb + ")";
+          var far = Math.hypot(w, h), count = 70 + power * 90;
+          for (var i = 0; i < count; i++) {
+            var a = (i + Math.random()) / count * Math.PI * 2;
+            var edge = Math.min(w / 2 / Math.abs(Math.cos(a)), h / 2 / Math.abs(Math.sin(a)));
+            var inner = edge * (0.98 - power * 0.5 - Math.random() * 0.22);
+            var half = (0.002 + Math.random() * 0.006) * (1 + power * 1.6);
+            ctx.beginPath();
+            ctx.moveTo(w / 2 + Math.cos(a) * inner, h / 2 + Math.sin(a) * inner);
+            ctx.lineTo(w / 2 + Math.cos(a - half) * far, h / 2 + Math.sin(a - half) * far);
+            ctx.lineTo(w / 2 + Math.cos(a + half) * far, h / 2 + Math.sin(a + half) * far);
+            ctx.fill();
+          }
+        }
+
+        function tick(now) {
+          if (now - last > 70) {
+            last = now;
+            power = power < 0.03 ? 0 : power * 0.88;
+            draw();
+          }
+          running = power > 0;
+          if (running) requestAnimationFrame(tick);
+        }
+
+        draw();
+        addEventListener("resize", draw);
+        return function (amount) {
+          power = Math.max(power, amount);
+          if (!running) { running = true; requestAnimationFrame(tick); }
+        };
       }
 
-      var items = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-      if (!items.length) {
-        return;
-      }
+      document.querySelectorAll("canvas.lines").forEach(function (canvas) {
+        bursts.set(canvas.parentElement, speedLines(canvas));
+      });
+
+      /* The shelf: a tap, a key press or a mouse opens one volume and closes the others. */
+      var books = document.querySelectorAll(".book");
+      books.forEach(function (book) {
+        var open = function () {
+          books.forEach(function (other) {
+            other.classList.toggle("is-open", other === book);
+            other.querySelector("button").setAttribute("aria-expanded", other === book);
+          });
+        };
+        book.querySelector("button").addEventListener("click", open);
+        book.addEventListener("pointerenter", function (event) {
+          if (event.pointerType === "mouse" && innerWidth > 860) open();
+        });
+      });
+
+      if (reduce || !("IntersectionObserver" in window)) return;
+
+      /* Headlines rise letter by letter; screen readers get the whole line from the label. */
+      document.querySelectorAll("[data-split]").forEach(function (heading) {
+        heading.setAttribute("aria-label", heading.textContent.trim());
+        var n = 0, walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT), texts = [];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+        texts.forEach(function (text) {
+          var out = document.createDocumentFragment();
+          text.data.split(/(\s+)/).forEach(function (part) {
+            if (!part.trim()) { out.append(part); return; }
+            var word = document.createElement("span");
+            word.className = "word";
+            word.setAttribute("aria-hidden", "true");
+            Array.from(part).forEach(function (letter) {
+              var char = document.createElement("span");
+              char.className = "char";
+              char.style.setProperty("--i", n++);
+              char.textContent = letter;
+              word.append(char);
+            });
+            out.append(word);
+          });
+          text.replaceWith(out);
+        });
+      });
 
       root.classList.add("has-motion");
       void root.offsetWidth;
 
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          var panel = entry.target.closest(".panel");
+          if (bursts.has(panel)) bursts.get(panel)(1);
+          observer.unobserve(entry.target);
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      document.querySelectorAll("[data-reveal], [data-split]").forEach(function (el) { observer.observe(el); });
 
-      items.forEach(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
-          el.classList.add("is-visible");
-        } else {
-          observer.observe(el);
-        }
+      var hero = document.querySelector(".hero-art");
+      hero.addEventListener("pointerenter", function () { bursts.get(hero)(0.7); });
+      document.querySelector(".hero").addEventListener("pointermove", function (event) {
+        if (event.pointerType !== "mouse") return;
+        hero.style.setProperty("--px", (0.5 - event.clientX / innerWidth) * 3 + "%");
+        hero.style.setProperty("--py", (1 - event.clientY / innerHeight) * 1.5 + "%");
       });
+      document.querySelectorAll(".contact-links a").forEach(function (link) {
+        var fire = function () { bursts.get(link.closest(".panel"))(0.8); };
+        link.addEventListener("pointerenter", fire);
+        link.addEventListener("focus", fire);
+      });
+
+      /* The dive: scrolling flies the camera through the phone's screen into the machine.
+         HOLE is the part of the screen above the thumb, and FOOT the distance from its centre
+         to the bottom of the screen, both as fractions of phone.webp. */
+      var HOLE = { x: 0.506, y: 0.347, w: 0.278, h: 0.318 }, FOOT = 0.33;
+      var dive = document.querySelector(".dive");
+      var stage = dive.querySelector(".dive-stage");
+      var phone = dive.querySelector(".dive-phone");
+      var world = dive.querySelector(".dive-world");
+      var line = dive.querySelector(".dive-line");
+      var steps = dive.querySelectorAll(".dive-steps li");
+      var words = dive.querySelectorAll(".dive-see span");
+      var at = 0, flying = false, through = false, before = 0;
+      observer.unobserve(line);
+      phone.style.transformOrigin = HOLE.x * 100 + "% " + HOLE.y * 100 + "%";
+
+      function clamp(value) { return Math.max(0, Math.min(1, value)); }
+      function progress() {
+        return clamp(-dive.getBoundingClientRect().top / (dive.offsetHeight - innerHeight));
+      }
+      function pose(p) {
+        var vw = stage.clientWidth, vh = stage.clientHeight, size = phone.offsetWidth;
+        var full = Math.max(vw / (HOLE.w * size), vh / (HOLE.h * size)) * 1.25;
+        var zoom = clamp((p - 0.08) / 0.47);
+        var scale = Math.pow(full, zoom * zoom * (3 - 2 * zoom));
+        var lift = -0.09 * vh * (1 - zoom);
+        phone.style.transform = "translate(" + (vw / 2 - HOLE.x * size) + "px," + (vh / 2 - HOLE.y * size + lift) + "px) rotate(" + -7 * (1 - zoom) + "deg) scale(" + scale + ")";
+        phone.style.visibility = zoom === 1 ? "hidden" : "";
+        /* The world always covers the opening, so it reads as the picture on the phone first. */
+        var open = Math.max(HOLE.w * size * scale / vw, FOOT * 2 * size * scale / vh) * 1.12;
+        world.style.transform = "translateY(" + lift + "px) scale(" + (Math.min(1.12, open) + clamp((p - 0.5) / 0.5) * 0.4) + ")";
+        var away = clamp((p - 0.06) / 0.24);
+        words[0].style.transform = "translate(" + -away * away * 110 + "vw)";
+        words[1].style.transform = "translate(" + away * away * 110 + "vw)";
+        if (zoom > 0.6 !== through) {
+          through = !through;
+          if (through) bursts.get(stage)(1);
+        }
+        line.classList.toggle("is-visible", p > 0.56);
+        steps.forEach(function (step, n) { step.classList.toggle("is-visible", p > 0.66 + n * 0.09); });
+      }
+      function fly(now) {
+        var gap = progress() - at;
+        var ease = 1 - Math.exp(-Math.min(100, now - before) / 110);
+        before = now;
+        flying = Math.abs(gap) > 0.0004;
+        at = flying ? at + gap * ease : at + gap;
+        pose(at);
+        if (flying) requestAnimationFrame(fly);
+      }
+      function wake() { if (!flying) { flying = true; before = performance.now(); requestAnimationFrame(fly); } }
+      addEventListener("scroll", wake, { passive: true });
+      addEventListener("resize", function () { pose(at); wake(); });
+      at = progress();
+      pose(at);
     })();
   </script>
 </body>
